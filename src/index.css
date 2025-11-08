@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  /* primary */
+  --color-blue-950: hsl(213, 96%, 18%);
+  --color-blue-700: #174a8a;
+  --color-purple-600: hsl(243, 100%, 62%);
+  --color-blue-300: hsl(228, 100%, 84%);
+  --color-blue-200: hsl(206, 94%, 87%);
+  --color-red-500: hsl(354, 84%, 57%);
+
+  /* neutral */
+  --color-grey-500: hsl(231, 11%, 63%);
+  --color-purple-200: hsl(229, 24%, 87%);
+  --color-blue-100: hsl(218, 100%, 97%);
+  --color-blue-50: hsl(231, 100%, 99%);
+  --color-white: hsl(0, 100%, 100%);
+}
+
+@theme {
+  /* primary */
+  --color-blue-950: hsl(213, 96%, 18%);
+  --color-blue-700: #174a8a;
+  --color-purple-600: hsl(243, 100%, 62%);
+  --color-blue-300: hsl(228, 100%, 84%);
+  --color-blue-200: hsl(206, 94%, 87%);
+  --color-red-500: hsl(354, 84%, 57%);
+
+  /* neutral */
+  --color-grey-500: hsl(231, 11%, 63%);
+  --color-purple-200: hsl(229, 24%, 87%);
+  --color-blue-100: hsl(218, 100%, 97%);
+  --color-blue-50: hsl(231, 100%, 99%);
+  --color-white: hsl(0, 100%, 100%);
+}
+
+body {
+  min-height: 100dvh;
+  position: relative;
+  background-color: var(--color-blue-100);
+  font-family: "Ubuntu", sans-serif;
+}
+
+#switch {
+  background-color: var(--color-blue-950);
+  width: 45px;
+  border-radius: 999px;
+  cursor: pointer;
+
+  input {
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  label {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    cursor: pointer;
+  }
+
+  &:has(input:checked)::before {
+    right: 0 !important;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background-color: white;
+    border-radius: 100%;
+    margin: 5px;
+    right: 21px;
+    transition: all 0.3s ease !important;
+  }
+}
+
+.addon-checkbox {
+  position: relative;
+
+  img {
+    display: none;
+  }
+
+  input {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+    cursor: pointer;
+    z-index: -999;
+  }
+
+  &:has(input:checked) {
+    transition: all 0.2s ease !important;
+    background-color: var(--color-purple-600);
+    border-color: var(--color-purple-600);
+
+    img {
+      display: block;
+    }
+  }
+}
+
+.addon-checkbox-container {
+  transition: all 0.3 ease;
+  user-select: none;
+
+  &:has(input[type="checkbox"]:checked) {
+    border-color: var(--color-purple-600);
+    background-color: var(--color-blue-100);
+  }
+}
